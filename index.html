@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorized DSA Playground</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans antialiased h-screen flex overflow-hidden relative">
+
+  <div id="category-screen" class="absolute inset-0 bg-black z-50 flex flex-col items-center justify-center p-6 transition-all duration-300">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold tracking-wider text-blue-400 mb-2">
+        CORE DSA PLAYGROUND
+      </h1>
+      <p class="text-gray-400 text-sm">Select an architectural classification layout to begin exploration</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl w-full px-4">
+      <div onclick="selectCategory('linear')" class="bg-gray-800 border-2 border-indigo-500 border-opacity-30 hover:border-opacity-100 rounded-2xl p-8 cursor-pointer transition-all transform hover:-translate-y-1 shadow-lg">
+        <div class="w-12 h-12 rounded-xl bg-indigo-900 text-indigo-400 flex items-center justify-center font-bold text-xl mb-4">➔</div>
+        <h2 class="text-2xl font-bold text-white mb-2">Linear Data Structures</h2>
+        <p class="text-gray-400 text-sm mb-4">Elements are arranged sequentially, where each element is attached to its previous and next adjacent elements.</p>
+        <div class="flex flex-wrap gap-2 text-xs font-mono text-indigo-300">
+          <span class="bg-gray-900 px-2 py-1 rounded">Array</span>
+          <span class="bg-gray-900 px-2 py-1 rounded">Stack</span>
+          <span class="bg-gray-900 px-2 py-1 rounded">Queue</span>
+          <span class="bg-gray-900 px-2 py-1 rounded">Linked List</span>
+        </div>
+      </div>
+
+      <div onclick="selectCategory('nonlinear')" class="bg-gray-800 border-2 border-green-500 border-opacity-30 hover:border-opacity-100 rounded-2xl p-8 cursor-pointer transition-all transform hover:-translate-y-1 shadow-lg">
+        <div class="w-12 h-12 rounded-xl bg-green-900 text-green-400 flex items-center justify-center font-bold text-xl mb-4">⤜</div>
+        <h2 class="text-2xl font-bold text-white mb-2">Non-Linear Data Structures</h2>
+        <p class="text-gray-400 text-sm mb-4">Elements are arranged hierarchically or interconnectedly across multiple levels rather than a single sequence.</p>
+        <div class="flex flex-wrap gap-2 text-xs font-mono text-green-300">
+          <span class="bg-gray-900 px-2 py-1 rounded">Trees</span>
+          <span class="bg-gray-900 px-2 py-1 rounded">Graphs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="w-64 bg-black p-6 border-r border-gray-800 flex flex-col justify-between">
+    <div>
+      <div class="mb-6 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h1 class="text-lg font-black tracking-wider text-indigo-400">DSA CANVAS</h1>
+          <button onclick="backToMenu()" class="text-xs bg-gray-800 hover:bg-gray-700 px-2 py-1 rounded text-gray-300 font-mono cursor-pointer">✕ Menu</button>
+        </div>
+        <p id="active-category-label" class="text-xs text-green-400 uppercase tracking-widest font-bold">Linear Layer</p>
+      </div>
+      <nav class="space-y-2" id="sidebar-nav"></nav>
+    </div>
+    <footer class="text-xs text-gray-600 text-center">Interactive Engine v2.1</footer>
+  </aside>
+
+  <main class="flex-1 p-8 md:p-12 overflow-y-auto bg-gray-900">
+    <div class="max-w-4xl mx-auto">
+      
+      <section id="array-section" class="dsa-section hidden">
+        <h2 class="text-2xl font-bold mb-4 text-indigo-400">Array Workspace</h2>
+        <div class="flex gap-2 mb-6 bg-gray-800 p-4 rounded-lg">
+          <input type="number" id="array-input" placeholder="Value" class="bg-gray-700 px-3 py-1 rounded text-white outline-none w-28" />
+          <button onclick="arrayPush()" class="bg-green-600 hover:bg-green-500 px-3 py-1 rounded text-sm font-semibold">Push Back</button>
+          <button onclick="arraySearch()" class="bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded text-sm font-semibold">Search</button>
+        </div>
+        <div id="array-container" class="flex flex-wrap gap-3 p-6 bg-black rounded-xl border border-gray-800 min-h-[140px] items-center"></div>
+      </section>
+
+      <section id="stack-section" class="dsa-section hidden">
+        <h2 class="text-2xl font-bold mb-4 text-indigo-400">Stack Workspace (LIFO)</h2>
+        <div class="flex gap-2 mb-6 bg-gray-800 p-4 rounded-lg">
+          <input type="number" id="stack-input" placeholder="Value" class="bg-gray-700 px-3 py-1 rounded text-white outline-none w-28" />
+          <button onclick="stackPush()" class="bg-green-600 hover:bg-green-500 px-3 py-1 rounded text-sm font-semibold">Push</button>
+          <button onclick="stackPop()" class="bg-red-600 hover:bg-red-500 px-3 py-1 rounded text-sm font-semibold">Pop</button>
+        </div>
+        <div id="stack-container" class="w-44 bg-black border-4 border-t-0 border-indigo-500 rounded-b-xl p-3 mx-auto flex flex-col gap-2 min-h-[250px] justify-end"></div>
+      </section>
+
+      <section id="queue-section" class="dsa-section hidden">
+        <h2 class="text-2xl font-bold mb-4 text-indigo-400">Queue Workspace (FIFO)</h2>
+        <div class="flex gap-2 mb-6 bg-gray-800 p-4 rounded-lg">
+          <input type="number" id="queue-input" placeholder="Value" class="bg-gray-700 px-3 py-1 rounded text-white outline-none w-28" />
+          <button onclick="queueEnqueue()" class="bg-green-600 hover:bg-green-500 px-3 py-1 rounded text-sm font-semibold">Enqueue</button>
+          <button onclick="queueDequeue()" class="bg-red-600 hover:bg-red-500 px-3 py-1 rounded text-sm font-semibold">Dequeue</button>
+        </div>
+        <div id="queue-container" class="flex items-center gap-2 p-6 bg-black rounded-xl border border-gray-800 min-h-[140px] overflow-x-auto"></div>
+      </section>
+
+      <section id="linkedlist-section" class="dsa-section hidden">
+        <h2 class="text-2xl font-bold mb-4 text-indigo-400">Singly Linked List</h2>
+        <div class="flex gap-2 mb-6 bg-gray-800 p-4 rounded-lg flex-wrap">
+          <input type="number" id="linkedlist-input" placeholder="Value" class="bg-gray-700 px-3 py-1 rounded text-white outline-none w-28" />
+          <button onclick="listInsertHead()" class="bg-green-600 hover:bg-green-500 px-3 py-1 rounded text-sm font-semibold">Add Head</button>
+          <button onclick="listInsertTail()" class="bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded text-sm font-semibold">Add Tail</button>
+          <button onclick="listRemoveHead()" class="bg-red-600 hover:bg-red-500 px-3 py-1 rounded text-sm font-semibold">Delete Head</button>
+        </div>
+        <div id="linkedlist-container" class="flex items-center gap-1 p-6 bg-black rounded-xl border border-gray-800 overflow-x-auto"></div>
+      </section>
+
+      <section id="trees-section" class="dsa-section hidden">
+        <h2 class="text-2xl font-bold mb-4 text-indigo-400">Binary Search Tree Layout</h2>
+        <div id="tree-container" class="p-6 bg-black rounded-xl border border-gray-800 flex justify-center overflow-auto min-h-[250px]"></div>
+      </section>
+
+      <section id="graphs-section" class="dsa-section hidden">
+        <h2 class="text-2xl font-bold mb-4 text-indigo-400">Graph Adjacency Framework</h2>
+        <div class="flex gap-2 mb-6 bg-gray-800 p-4 rounded-lg">
+          <button onclick="runGraphTraversal('BFS')" class="bg-indigo-600 hover:bg-indigo-500 px-3 py-1 rounded text-sm font-semibold">Run BFS Traversal</button>
+          <button onclick="runGraphTraversal('DFS')" class="bg-purple-600 hover:bg-purple-500 px-3 py-1 rounded text-sm font-semibold">Run DFS Traversal</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div id="graph-nodes-container" class="p-6 bg-black rounded-xl border border-gray-800 flex justify-around items-center min-h-[160px]"></div>
+          <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 font-mono text-xs text-gray-400">
+            <p class="text-indigo-400 font-bold mb-2">Adjacency List Mapping:</p>
+            <div class="mb-1"><span class="text-white font-bold">A</span> ➔ ["B","C"]</div>
+            <div class="mb-1"><span class="text-white font-bold">B</span> ➔ ["A","D"]</div>
+            <div class="mb-1"><span class="text-white font-bold">C</span> ➔ ["A","D"]</div>
+            <div class="mb-1"><span class="text-white font-bold">D</span> ➔ ["B","C"]</div>
+            <div class="mt-3 text-green-400" id="graph-log">Visited Order Log: None</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
